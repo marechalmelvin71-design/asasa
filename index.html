@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLDENS BARBEARIA — Estilo Editorial & Alta Performance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070708',
+            charcoal: '#0E0E10',
+            surface: '#151518',
+            ice: '#E8E8E8',
+            mutedIce: '#B5B5B8',
+            gold: '#9C8D5C',
+            goldLight: '#B8A874',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070708;
+      color: #E8E8E8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-border-subtle {
+      border-color: rgba(156, 141, 92, 0.28);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(7, 7, 8, 0.92) 0%,
+        rgba(7, 7, 8, 0.72) 55%,
+        rgba(7, 7, 8, 0.52) 100%
+      );
+    }
+
+    .photo-placeholder {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .photo-card:hover .photo-placeholder {
+      transform: scale(1.04);
+    }
+
+    .tab-btn.is-active {
+      color: #9C8D5C;
+      border-bottom-color: #9C8D5C;
+    }
+
+    .screen-panel {
+      animation: fadeScreen 0.28s ease;
+    }
+
+    @keyframes fadeScreen {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ice antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- =========================================================
+       CABEÇALHO FIXO DE NAVEGAÇÃO
+       ========================================================= -->
+  <header id="top" class="fixed top-0 inset-x-0 z-50 bg-obsidian/95 backdrop-blur-md border-b gold-border-subtle">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2.5 sm:gap-3">
+      <button
+        type="button"
+        data-tab-target="inicio"
+        class="tab-trigger flex flex-col leading-none text-left group cursor-pointer shrink-0"
+      >
+        <span class="font-serif text-lg sm:text-2xl font-bold tracking-[0.16em] sm:tracking-[0.18em] text-ice group-hover:text-gold transition-colors">
+          GOLDENS
+        </span>
+        <span class="text-[9px] sm:text-[10px] tracking-[0.3em] sm:tracking-[0.35em] uppercase text-gold mt-1">
+          BARBEARIA
+        </span>
+      </button>
+
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-mutedIce">
+        <button type="button" data-tab-target="inicio" data-scroll-id="" class="tab-btn tab-trigger is-active py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Início
+        </button>
+        <button type="button" data-tab-target="inicio" data-scroll-id="sec-mapa-inicio" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Localização
+        </button>
+        <button type="button" data-tab-target="inicio" data-scroll-id="sec-galeria-inicio" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Galeria
+        </button>
+        <button type="button" data-tab-target="inicio" data-scroll-id="sec-agendar-inicio" class="tab-btn tab-trigger py-2 border-b-2 border-transparent hover:text-gold transition-colors cursor-pointer">
+          Agendar
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp +55 (11) 5539-5678"
+          class="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gold/50 bg-charcoal/80 text-gold hover:bg-gold hover:text-obsidian text-[11px] font-medium tracking-[0.06em] whitespace-nowrap transition-all"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+          </svg>
+          <span>+55 (11) 5539-5678</span>
+        </a>
+
+        <a
+          href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 sm:px-6 py-3 sm:py-2.5 rounded-md sm:rounded-lg bg-ice text-obsidian hover:bg-gold hover:text-obsidian text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.16em] whitespace-nowrap shadow-md transition-all duration-300"
+        >
+          AGENDAR
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          class="lg:hidden p-2.5 rounded-md border border-transparent text-ice hover:border-gold hover:text-gold transition-colors"
+        >
+          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t gold-border-subtle px-4 py-5 space-y-2">
+      <button type="button" data-tab-target="inicio" data-scroll-id="" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Início</button>
+      <button type="button" data-tab-target="inicio" data-scroll-id="sec-mapa-inicio" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Localização</button>
+      <button type="button" data-tab-target="inicio" data-scroll-id="sec-galeria-inicio" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Galeria</button>
+      <button type="button" data-tab-target="inicio" data-scroll-id="sec-agendar-inicio" class="tab-trigger mobile-nav-link block w-full text-left py-2.5 px-3 rounded-lg text-sm uppercase tracking-[0.16em] text-ice hover:bg-obsidian hover:text-gold">Agendar</button>
+      <a
+        href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 w-full mt-2 py-3.5 px-4 rounded-md bg-ice text-obsidian font-bold text-xs uppercase tracking-[0.18em]"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+        </svg>
+        <span>AGENDAR PELO WHATSAPP</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Botão Centralizado Flutuante na Base (Acompanha o site todo) -->
+  <div class="fixed bottom-5 inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
+    <a
+      href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="AGENDAR PELO WHATSAPP"
+      class="pointer-events-auto flex items-center justify-center gap-3 w-full max-w-md py-4 px-6 rounded-xl bg-ice hover:bg-gold text-obsidian font-bold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-[0_8px_30px_rgba(0,0,0,0.7)] border border-gold/40 transition-all duration-300"
+    >
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+      </svg>
+      <span>AGENDAR PELO WHATSAPP</span>
+    </a>
+  </div>
+
+  <main class="pt-20 min-h-[82vh]">
+    <!-- =========================================================
+         TELA 1 — INÍCIO
+         ========================================================= -->
+    <section id="screen-inicio" data-screen="inicio" class="screen-panel bg-obsidian">
+      <div class="relative min-h-[76vh] flex items-center overflow-hidden bg-[#070708]">
+        <img
+          src="https://i.imgur.com/G3DBzrZ.jpeg"
+          alt="GOLDENS BARBEARIA — Início"
+          onerror="if(!this.dataset.triedImgur){this.dataset.triedImgur='1';this.src='https://imgur.com/G3DBzrZ';}else{this.onerror=null;this.src='https://placehold.co/1600x900/070708/9C8D5C?text=GOLDENS+BARBEARIA+INICIO+11+5539-5678';}"
+          aria-hidden="true"
+          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        />
+        <div aria-hidden="true" class="hero-overlay absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div class="max-w-3xl space-y-6">
+            <p class="text-xs uppercase tracking-[0.26em] text-gold font-medium">
+              GOLDENS BARBEARIA • INÍCIO
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-ice">
+              Sua experiência na <span class="italic font-normal text-gold">Goldens</span> começa aqui
+            </h1>
+
+            <p class="text-sm sm:text-base text-ice/85 leading-relaxed max-w-xl">
+              Na Vila Mariana, a Goldens oferece corte masculino, barba com toalha quente, visagismo e prótese capilar. Tudo com café ou cerveja gelada pra você aproveitar a pausa.
+            </p>
+
+            <div class="flex flex-col items-start gap-3.5 pt-2">
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-ice hover:bg-gold text-obsidian font-bold text-xs sm:text-sm uppercase tracking-[0.15em] whitespace-nowrap transition-all duration-300 shadow-[0_0_28px_rgba(232,232,232,0.22)]"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>Agendar pelo WhatsApp</span>
+              </a>
+
+              <button
+                type="button"
+                data-tab-target="inicio"
+                data-scroll-id="sec-mapa-inicio"
+                class="tab-trigger inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-gold hover:bg-goldLight text-obsidian text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-all duration-300 cursor-pointer"
+              >
+                Como chegar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#070708] border-y gold-border-subtle overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-4 min-w-[780px] divide-x divide-[#9C8D5C]/25">
+            <div class="py-5 pr-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">HORÁRIOS</p>
+              <p class="text-xs text-ice font-medium">Ter a Sáb: 10h às 19h30</p>
+              <p class="text-[11px] text-mutedIce mt-0.5">Atendimento com hora marcada</p>
+            </div>
+
+            <div class="py-5 px-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">ENDEREÇO</p>
+              <p class="text-xs text-ice font-medium">Vila Mariana — São Paulo, SP</p>
+              <a href="https://maps.app.goo.gl/S5xsu24smrLPdCPWA" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-gold hover:underline mt-0.5">
+                Abrir no Google Maps →
+              </a>
+            </div>
+
+            <div class="py-5 px-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">CONTATO</p>
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gold/40 bg-charcoal text-xs text-gold hover:bg-gold hover:text-obsidian transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>+55 (11) 5539-5678</span>
+              </a>
+            </div>
+
+            <div class="py-5 pl-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">DESTAQUE</p>
+              <p class="text-xs text-ice font-medium">Corte, Barba, Visagismo &amp; Prótese Capilar</p>
+              <p class="text-[11px] text-mutedIce mt-0.5">Café ou cerveja gelada cortesia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa Atualizado com o Link Exato da Goldens Barbearia -->
+      <div id="sec-mapa-inicio" class="bg-charcoal border-b gold-border-subtle py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-gold">MAPA • VILA MARIANA</p>
+              <h2 class="font-serif text-2xl sm:text-4xl text-ice">Localização <span class="italic font-normal text-gold">GOLDENS BARBEARIA</span></h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+              <a
+                href="https://maps.app.goo.gl/S5xsu24smrLPdCPWA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-2.5 rounded-lg bg-gold text-obsidian hover:bg-goldLight text-xs font-semibold uppercase tracking-[0.15em]"
+              >
+                Ver Rota no Google Maps
+              </a>
+              <button
+                id="copy-maps-link-btn"
+                type="button"
+                class="px-4 py-2.5 rounded-lg border gold-border-subtle text-xs text-ice hover:border-gold hover:text-gold cursor-pointer"
+              >
+                Copiar Link
+              </button>
+            </div>
+          </div>
+          <p id="copy-feedback" class="text-xs text-gold min-h-[1rem]"></p>
+
+          <div class="rounded-2xl overflow-hidden border gold-border-subtle bg-obsidian h-72 sm:h-80">
+            <iframe
+              title="Mapa Unidade Goldens Barbearia"
+              src="https://maps.google.com/maps?q=Goldens+Barbearia+Vila+Mariana+Sao+Paulo&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0 grayscale contrast-110"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galeria — Dinâmica Perfeita Idêntica à Referência -->
+      <div id="sec-galeria-inicio" class="bg-obsidian py-10 sm:py-14 border-b gold-border-subtle">
+        <div class="max-w-5xl mx-auto px-0 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
+          <div class="max-w-3xl space-y-2 px-4 sm:px-0">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold">(01) CONHEÇA A GOLDENS BARBEARIA</p>
+            <h2 class="font-serif text-2xl sm:text-4xl text-ice leading-tight">
+              Conheça a Goldens Barbearia. <span class="italic font-normal text-gold">Estilo, cuidado e sofisticação em cada detalhe.</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-0.5 sm:gap-1 bg-obsidian">
+            <!-- Linha 1: 2 Fotos Lado a Lado -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/hFPTfdP.jpeg" data-lightbox-caption="Goldens Barbearia — Foto 01" class="lightbox-trigger photo-card w-full aspect-square sm:aspect-[4/3] rounded-none overflow-hidden bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/hFPTfdP.jpeg" alt="Goldens Barbearia ambiente" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <button type="button" data-lightbox-src="https://i.imgur.com/DiiTPy2.jpeg" data-lightbox-caption="Goldens Barbearia — Foto 02" class="lightbox-trigger photo-card w-full aspect-square sm:aspect-[4/3] rounded-none overflow-hidden bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/DiiTPy2.jpeg" alt="Goldens Barbearia corte masculino e técnica" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+
+            <!-- Linha 2: 2 Fotos Lado a Lado -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/Gz9NvS9.jpeg" data-lightbox-caption="Goldens Barbearia — Foto 03" class="lightbox-trigger photo-card w-full aspect-square sm:aspect-[4/3] rounded-none overflow-hidden bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/Gz9NvS9.jpeg" alt="Goldens Barbearia ritual de barba e toalha quente" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <button type="button" data-lightbox-src="https://i.imgur.com/4PJhZKq.jpeg" data-lightbox-caption="Goldens Barbearia — Foto 04" class="lightbox-trigger photo-card w-full aspect-square sm:aspect-[4/3] rounded-none overflow-hidden bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/4PJhZKq.jpeg" alt="Goldens Barbearia bancada e interior" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+
+            <!-- Bloco Assimétrico: Esquerda (Foto Vertical Alta 2x) | Direita (2 Fotos Empilhadas) -->
+            <button type="button" data-lightbox-src="https://i.imgur.com/adeJQRt.jpeg" data-lightbox-caption="Goldens Barbearia — Foto 05" class="lightbox-trigger photo-card row-span-2 w-full h-full min-h-full rounded-none overflow-hidden bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/adeJQRt.jpeg" alt="Goldens Barbearia atendimento especializado" onerror="this.onerror=null;this.src='https://placehold.co/900x1400/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <button type="button" data-lightbox-src="https://i.imgur.com/6MxA5jV.jpeg" data-lightbox-caption="Goldens Barbearia — Foto 06" class="lightbox-trigger photo-card w-full aspect-square sm:aspect-[4/3] rounded-none overflow-hidden bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/6MxA5jV.jpeg" alt="Goldens Barbearia lounge e área de espera" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+            <button type="button" data-lightbox-src="https://i.imgur.com/pcMMJ6X.jpeg" data-lightbox-caption="Goldens Barbearia — Foto 07" class="lightbox-trigger photo-card w-full aspect-square sm:aspect-[4/3] rounded-none overflow-hidden bg-charcoal cursor-pointer">
+              <img src="https://i.imgur.com/pcMMJ6X.jpeg" alt="Goldens Barbearia detalhe e iluminação" onerror="this.onerror=null;this.src='https://placehold.co/1200x900/0E0E10/9C8D5C?text=GOLDENS+BARBEARIA';" class="photo-placeholder w-full h-full object-cover" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sec-agendar-inicio" class="bg-[#070708] py-16">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center space-y-6">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold">GOLDENS BARBEARIA • VILA MARIANA</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-ice leading-tight">
+              Sua experiência na <span class="italic font-normal text-gold">Goldens</span> começa aqui.
+            </h2>
+            <p class="text-sm sm:text-base text-mutedIce leading-relaxed max-w-2xl mx-auto">
+              Nossa equipe está pronta para receber você.
+            </p>
+
+            <div class="space-y-3 pt-2 max-w-xl mx-auto">
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full flex items-center justify-center gap-3 px-7 py-4 rounded-lg bg-ice hover:bg-gold text-obsidian font-bold text-xs sm:text-sm uppercase tracking-[0.18em] whitespace-nowrap transition-colors shadow-lg"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>AGENDAR PELO WHATSAPP</span>
+              </a>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a
+                  href="tel:+551155395678"
+                  class="flex-1 inline-flex items-center justify-center px-6 py-3.5 rounded-lg border gold-border-subtle bg-charcoal hover:border-gold text-ice hover:text-gold font-semibold text-xs uppercase tracking-[0.15em] whitespace-nowrap transition-colors"
+                >
+                  Ligar para a unidade
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#070708] border-t gold-border-subtle pt-14 pb-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 space-y-4">
+          <button
+            type="button"
+            data-tab-target="inicio"
+            data-scroll-id=""
+            class="tab-trigger flex flex-col leading-none text-left cursor-pointer"
+          >
+            <span class="font-serif text-2xl font-bold tracking-[0.18em] text-ice">GOLDENS</span>
+            <span class="text-[10px] tracking-[0.35em] uppercase text-gold mt-1">BARBEARIA</span>
+          </button>
+          <p class="text-xs sm:text-sm text-mutedIce leading-relaxed">
+            Muito além de uma barbearia: transformamos minutos de cuidado em confiança e performance para homens que querem mais.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a
+              href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp +55 (11) 5539-5678"
+              class="inline-flex items-center gap-2 px-3.5 h-9 rounded-lg border gold-border-subtle text-xs text-gold hover:bg-gold hover:text-obsidian whitespace-nowrap transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+              </svg>
+              <span>+55 (11) 5539-5678</span>
+            </a>
+            <a
+              href="https://maps.app.goo.gl/S5xsu24smrLPdCPWA"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Google Maps Goldens Barbearia"
+              class="px-3 h-9 rounded-lg border gold-border-subtle flex items-center justify-center text-xs text-gold hover:bg-gold hover:text-obsidian transition-colors"
+            >
+              GM
+            </a>
+            <a
+              href="tel:+551155395678"
+              aria-label="Telefone Goldens Barbearia"
+              class="px-3 h-9 rounded-lg border gold-border-subtle flex items-center justify-center text-xs text-gold hover:bg-gold hover:text-obsidian transition-colors"
+            >
+              TEL
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Serviços</p>
+          <ul class="space-y-2 text-xs text-mutedIce">
+            <li class="text-ice font-medium">Barbearia</li>
+            <li class="pl-3 flex items-center justify-between gap-2">
+              <span>Corte Cabelo</span>
+              <span class="text-gold">R$ 90,00</span>
+            </li>
+            <li class="pl-3 flex items-center justify-between gap-2">
+              <span>Barba</span>
+              <span class="text-gold">R$ 70,00</span>
+            </li>
+            <li class="pl-3 flex items-center justify-between gap-2">
+              <span>Combo Cabelo &amp; Barba</span>
+              <span class="text-gold">R$ 140,00</span>
+            </li>
+            <li class="pt-1 flex items-center justify-between gap-2">
+              <span class="text-ice font-medium">Prótese Capilar</span>
+              <span class="text-mutedIce">Consulta</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Unidades</p>
+          <ul class="space-y-2 text-xs text-mutedIce">
+            <li>
+              <a
+                href="https://maps.app.goo.gl/S5xsu24smrLPdCPWA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-gold transition-colors"
+              >
+                São Paulo — Vila Mariana
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Contato</p>
+          <ul class="space-y-2 text-xs text-mutedIce">
+            <li>
+              <a
+                href="https://wa.me/551155395678?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GOLDENS%20BARBEARIA%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gold/40 bg-charcoal text-gold hover:bg-gold hover:text-obsidian transition-colors"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M9.5 8.5c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .5.3.6.9 1.3 1.6 1.8.2.1.4.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.5 0 .4-.2 1-.6 1.2-.4.2-1 .2-1.8 0-1.6-.5-3.6-2.2-4.6-4.1-.4-.8-.3-1.5 0-2z" />
+                </svg>
+                <span>+55 (11) 5539-5678</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:contato@goldensbarbearia.com.br"
+                class="hover:text-gold transition-colors"
+              >
+                contato@goldensbarbearia.com.br
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-tab-target="inicio"
+                data-scroll-id="sec-agendar-inicio"
+                class="tab-trigger hover:text-gold transition-colors cursor-pointer"
+              >
+                Trabalhe conosco
+              </button>
+            </li>
+            <li>
+              <a
+                href="https://maps.app.goo.gl/S5xsu24smrLPdCPWA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-gold transition-colors"
+              >
+                Google Maps — Vila Mariana
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t gold-border-subtle flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedIce">
+        <p>© <span id="current-year">2026</span> Goldens Barbearia. Todos os direitos reservados.</p>
+        <p class="text-gold">São Paulo</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 select-none pointer-events-none">
+      <p class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-[0.22em] text-ice/[0.05] text-center uppercase leading-none">
+        GOLDENS
+      </p>
+    </div>
+  </footer>
+
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Visualização da foto">
+    <div class="relative max-w-4xl w-full rounded-2xl overflow-hidden bg-charcoal border gold-border-subtle">
+      <button id="lightbox-close-btn" type="button" aria-label="Fechar foto" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-obsidian/80 text-ice hover:text-gold flex items-center justify-center text-lg cursor-pointer">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Foto ampliada" class="w-full max-h-[75vh] object-contain bg-obsidian" />
+      <p id="lightbox-caption" class="p-4 text-xs sm:text-sm text-ice border-t gold-border-subtle"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MAPS_URL = 'https://maps.app.goo.gl/S5xsu24smrLPdCPWA';
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const screens = document.querySelectorAll('[data-screen]');
+      const navTabBtns = document.querySelectorAll('.tab-btn');
+
+      function openTab(tabName, scrollId) {
+        if (!tabName) return;
+        let found = false;
+        screens.forEach((sec) => {
+          const match = sec.getAttribute('data-screen') === tabName;
+          sec.classList.toggle('hidden', !match);
+          if (match) found = true;
+        });
+        if (!found) {
+          document.getElementById('screen-inicio')?.classList.remove('hidden');
+          tabName = 'inicio';
+        }
+        navTabBtns.forEach((btn) => {
+          const btnTab = btn.getAttribute('data-tab-target');
+          const btnScroll = btn.getAttribute('data-scroll-id') || '';
+          const isActive = scrollId ? (btnTab === tabName && btnScroll === scrollId) : (btnTab === tabName && !btnScroll);
+          btn.classList.toggle('is-active', isActive);
+        });
+
+        if (scrollId) {
+          const targetEl = document.getElementById(scrollId);
+          if (targetEl) {
+            requestAnimationFrame(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHam = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+
+      function closeMobileMenu() {
+        if (!mobileMenu || !menuBtn || !iconHam || !iconClose) return;
+        mobileMenu.classList.add('hidden');
+        iconHam.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (menuBtn && mobileMenu && iconHam && iconClose) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          iconHam.classList.toggle('hidden', !isOpen);
+          iconClose.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      document.querySelectorAll('.tab-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const target = trigger.getAttribute('data-tab-target');
+          const scrollId = trigger.getAttribute('data-scroll-id') || '';
+          closeMobileMenu();
+          openTab(target, scrollId);
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-maps-link-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      if (copyBtn && copyFeedback) {
+        copyBtn.addEventListener('click', () => {
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = MAPS_URL;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            copyFeedback.textContent = 'Link do Google Maps copiado!';
+          } catch (err) {
+            copyFeedback.textContent = 'Use o botão "Ver Rota no Google Maps".';
+          }
+          setTimeout(() => {
+            copyFeedback.textContent = '';
+          }, 3000);
+        });
+      }
+
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+
+      document.querySelectorAll('.lightbox-trigger').forEach((item) => {
+        item.addEventListener('click', () => {
+          if (!lightboxModal || !lightboxImg || !lightboxCaption) return;
+          lightboxImg.src = item.getAttribute('data-lightbox-src') || '';
+          lightboxCaption.textContent = item.getAttribute('data-lightbox-caption') || '';
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+        });
+      });
+
+      if (lightboxCloseBtn && lightboxModal) {
+        lightboxCloseBtn.addEventListener('click', () => {
+          lightboxModal.classList.add('hidden');
+          lightboxModal.classList.remove('flex');
+        });
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
