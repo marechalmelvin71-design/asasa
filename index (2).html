@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia MPS | Barbearia na Vila Bocaina, Mauá - SP</title>
+  <meta
+    name="description"
+    content="Barbearia MPS localizada no Shopping Barão, Sala 20 - Vila Bocaina, Mauá - SP. Nota 4.9 no Google com 75 avaliações. Agende seu horário online ou pelo WhatsApp (11) 96970-4390."
+  />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Barbearia MPS | Vila Bocaina, Mauá - SP" />
+  <meta
+    property="og:description"
+    content="Atendimento de barbearia na Vila Bocaina, Mauá - SP. Nota 4.9 (75 avaliações no Google). Agendamento via Booksy e WhatsApp."
+  />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Tipografia Google Fonts: Montserrat & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Montserrat:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0A09',
+            charcoal: '#151311',
+            graphite: '#221F1D',
+            ash: '#9E9791',
+            cream: '#F5F2EE',
+            bronze: '#A67C52',
+            bronzeDark: '#825D39',
+            espresso: '#3B2818',
+          },
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Dados Estruturados Schema.org (apenas informações confirmadas) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BarberShop",
+      "name": "Barbearia MPS",
+      "telephone": "+55 11 96970-4390",
+      "url": "http://barbeariamps.booksy.com/a",
+      "hasMap": "https://www.google.com/maps/place/Barbearia+MPS/data=!4m7!3m6!1s0x94ce69ba81ee3a7f:0xedc5af5fb8d794e2!8m2!3d-23.6666195!4d-46.4559979!16s%2Fg%2F11gxmw5xr5!19sChIJfzrugbppzpQR4pTXuF-vxe0?authuser=0&hl=pt-BR&g_ep=EgoyMDI2MTIwNi4wIJJjKgBIAVAD&rclk=1",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shopping Barão - Av. Barão de Mauá, 674 - Sala 20",
+        "addressLocality": "Mauá",
+        "addressRegion": "SP",
+        "postalCode": "09310-000",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6666195,
+        "longitude": -46.4559979
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "75"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0B0A09;
+      --bg-charcoal: #151311;
+      --accent-bronze: #A67C52;
+      --text-cream: #F5F2EE;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal,
+      .hero-animate,
+      .scroll-indicator {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hero 100svh com imagem ocupando todo o fundo */
+    .hero-section {
+      min-height: 100vh;
+      min-height: 100svh;
+      background-image:
+        linear-gradient(180deg, rgba(11, 10, 9, 0.72) 0%, rgba(11, 10, 9, 0.62) 45%, rgba(11, 10, 9, 0.96) 100%),
+        radial-gradient(circle at 20% 30%, rgba(166, 124, 82, 0.22), transparent 60%),
+        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Animações discretas */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes subtleBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    .scroll-indicator {
+      animation: subtleBounce 2.2s infinite ease-in-out;
+    }
+
+    /* Foco visível para acessibilidade */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #A67C52;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-cream antialiased selection:bg-bronze selection:text-obsidian">
+
+  <!-- Cabeçalho fixo -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group" aria-label="Barbearia MPS - Início">
+        <span class="w-9 h-9 rounded-xl bg-bronze/20 border border-bronze/50 flex items-center justify-center font-display font-extrabold text-sm text-bronze">
+          MPS
+        </span>
+        <div>
+          <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-cream leading-none group-hover:text-bronze transition-colors">
+            Barbearia MPS
+          </span>
+          <span class="block text-[11px] text-ash tracking-wide mt-0.5">
+            Vila Bocaina • Mauá, SP
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-6 text-sm font-medium text-cream/80">
+        <a href="#sobre" class="hover:text-bronze transition-colors">Sobre</a>
+        <a href="#servicos" class="hover:text-bronze transition-colors">Serviços</a>
+        <a href="#avaliacoes" class="hover:text-bronze transition-colors">Avaliações</a>
+        <a href="#galeria" class="hover:text-bronze transition-colors">Galeria</a>
+        <a href="#localizacao" class="hover:text-bronze transition-colors">Localização</a>
+        <a href="#faq" class="hover:text-bronze transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Ações Header -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="http://barbeariamps.booksy.com/a"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDark text-obsidian font-display font-bold text-xs uppercase tracking-wider transition-colors"
+        >
+          Agendar Online
+        </a>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="Abrir menu de navegação"
+          class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-white/15 text-cream hover:border-bronze transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-charcoal border-b border-white/10 px-4 py-5">
+      <nav aria-label="Menu mobile" class="flex flex-col space-y-3 text-base font-medium">
+        <a href="#sobre" class="mobile-nav-link py-2 text-cream/90 hover:text-bronze">Sobre</a>
+        <a href="#servicos" class="mobile-nav-link py-2 text-cream/90 hover:text-bronze">Serviços</a>
+        <a href="#avaliacoes" class="mobile-nav-link py-2 text-cream/90 hover:text-bronze">Avaliações Google</a>
+        <a href="#galeria" class="mobile-nav-link py-2 text-cream/90 hover:text-bronze">Galeria</a>
+        <a href="#localizacao" class="mobile-nav-link py-2 text-cream/90 hover:text-bronze">Localização &amp; Horários</a>
+        <a href="#faq" class="mobile-nav-link py-2 text-cream/90 hover:text-bronze">Dúvidas Frequentes</a>
+        <div class="pt-3 border-t border-white/10 flex flex-col gap-2.5">
+          <a
+            href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-4 rounded-xl bg-bronze text-obsidian font-display font-bold text-xs uppercase tracking-wider text-center"
+          >
+            Agendar Atendimento via WhatsApp
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO OBRIGATÓRIO — PRIMEIRA DOBRA (100svh, full-bleed background)
+    ==================================================================== -->
+    <section
+      id="inicio"
+      class="hero-section relative flex flex-col justify-between pt-24 pb-8 px-4 sm:px-6 border-b border-white/10"
+    >
+      <div class="max-w-6xl w-full mx-auto my-auto py-8 sm:py-12">
+        <!-- Badge de localização e nota real -->
+        <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-full bg-obsidian/80 border border-bronze/40 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-bronze" aria-hidden="true"></span>
+          <span class="text-xs font-medium text-cream/90">
+            Shopping Barão · Sala 20 - Vila Bocaina, Mauá - SP
+          </span>
+          <span class="text-bronze font-bold text-xs">★ 4.9 (75 avaliações)</span>
+        </div>
+
+        <!-- Nome da empresa -->
+        <p class="font-display font-bold uppercase tracking-[0.22em] text-xs sm:text-sm text-bronze mb-3">
+          Barbearia MPS
+        </p>
+
+        <!-- Headline forte -->
+        <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-cream leading-[1.05] max-w-3xl mb-5">
+          Precisão, estilo e cuidado masculino na Vila Bocaina.
+        </h1>
+
+        <!-- Breve descrição -->
+        <p class="text-base sm:text-lg text-cream/85 max-w-2xl leading-relaxed mb-8">
+          Atendimento de barbearia no Shopping Barão, em Mauá - SP. Agende seu horário online pelo Booksy ou fale diretamente com nossa equipe pelo WhatsApp.
+        </p>
+
+        <!-- CTAs obrigatórios: Principal, Secundário e WhatsApp -->
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 max-w-2xl">
+          <!-- CTA Principal -->
+          <a
+            href="http://barbeariamps.booksy.com/a"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-bronze hover:bg-bronzeDark text-obsidian font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-black/40 transition-all"
+          >
+            <span>Agendar Online (Booksy)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+
+          <!-- Botão WhatsApp -->
+          <a
+            href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#1F6E43] hover:bg-[#195936] text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-black/40 transition-all"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>Agendar Atendimento via WhatsApp</span>
+          </a>
+
+          <!-- CTA Secundário -->
+          <a
+            href="#localizacao"
+            class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-obsidian/75 hover:bg-charcoal border border-white/25 hover:border-bronze text-cream font-display font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-sm transition-all"
+          >
+            <span>Ver Localização</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Indicador Visual de Rolagem -->
+      <div class="max-w-6xl w-full mx-auto flex justify-center pt-4">
+        <a
+          href="#sobre"
+          aria-label="Rolar para conhecer a Barbearia MPS"
+          class="scroll-indicator inline-flex flex-col items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-cream/70 hover:text-bronze transition-colors"
+        >
+          <span>Explorar</span>
+          <svg class="w-5 h-5 text-bronze" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SOBRE A EMPRESA & DIFERENCIAIS
+    ==================================================================== -->
+    <section id="sobre" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 reveal">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-6">
+            <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze mb-3">
+              Sobre a Barbearia MPS
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cream tracking-tight leading-tight mb-5">
+              Referência em atendimento masculino na Vila Bocaina, Mauá.
+            </h2>
+            <p class="text-cream/80 text-base leading-relaxed mb-4">
+              Localizada na <strong>Sala 20 do Shopping Barão</strong> (Av. Barão de Mauá, 674 - Vila Bocaina, Mauá - SP), a <strong>Barbearia MPS</strong> oferece fácil acesso para quem busca cuidado pessoal com conforto e praticidade na região central de Mauá.
+            </p>
+            <div class="p-4 rounded-2xl bg-charcoal border border-bronze/30 text-sm text-ash">
+              <strong class="text-cream font-semibold">Apresentação institucional:</strong> Espaço reservado para texto oficial da história, equipe e filosofia da Barbearia MPS (aguardando envio do responsável).
+            </div>
+          </div>
+
+          <!-- Benefícios e Diferenciais -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-charcoal border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze font-display font-bold mb-4">
+                ★
+              </div>
+              <h3 class="font-display font-bold text-base text-cream mb-1.5">Reputação Comprovada</h3>
+              <p class="text-sm text-ash leading-relaxed">
+                Nota <strong>4.9 de 5.0</strong> baseada em <strong>75 avaliações</strong> registradas no Google.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-charcoal border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze font-display font-bold mb-4">
+                02
+              </div>
+              <h3 class="font-display font-bold text-base text-cream mb-1.5">Localização Estratégica</h3>
+              <p class="text-sm text-ash leading-relaxed">
+                Dentro do Shopping Barão, na Av. Barão de Mauá, 674 - Sala 20, Vila Bocaina.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-charcoal border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze font-display font-bold mb-4">
+                03
+              </div>
+              <h3 class="font-display font-bold text-base text-cream mb-1.5">Agendamento Digital</h3>
+              <p class="text-sm text-ash leading-relaxed">
+                Marcação prática pelo portal oficial no Booksy ou atendimento direto via WhatsApp.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-charcoal border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze font-display font-bold mb-4">
+                04
+              </div>
+              <h3 class="font-display font-bold text-base text-cream mb-1.5">Ambiente Climatizado</h3>
+              <p class="text-sm text-ash leading-relaxed">
+                Estrutura dedicada ao cuidado masculino em espaço reservado e de fácil acesso em Mauá.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVIÇOS (Confirmados + Sugestões demonstrativas identificadas)
+    ==================================================================== -->
+    <section id="servicos" class="py-16 sm:py-24 px-4 sm:px-6 bg-charcoal/60 border-b border-white/10 reveal">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze mb-2">
+              Serviços &amp; Atendimento
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cream tracking-tight">
+              Cuidados para cabelo e barba
+            </h2>
+          </div>
+          <a
+            href="http://barbeariamps.booksy.com/a"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-bronze hover:bg-bronzeDark text-obsidian font-display font-bold text-xs uppercase tracking-wider transition-colors self-start md:self-auto"
+          >
+            Consultar Agenda no Booksy →
+          </a>
+        </div>
+
+        <!-- Aviso transparente sobre catálogo -->
+        <div class="mb-8 p-4 rounded-2xl bg-obsidian border border-bronze/40 flex items-start gap-3">
+          <span class="text-bronze font-bold text-base mt-0.5" aria-hidden="true">ℹ</span>
+          <p class="text-xs sm:text-sm text-cream/85 leading-relaxed">
+            <strong>Nota de transparência:</strong> O catálogo detalhado de serviços e valores ainda está em validação com a Barbearia MPS (registro inicial recebido: <span class="text-bronze font-mono">assa</span>). Os itens abaixo são <strong>sugestões demonstrativas do segmento</strong> para visualização até confirmação oficial.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Card Demonstrativo 1 -->
+          <article class="p-6 rounded-2xl bg-obsidian border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-bronze/15 border border-bronze/30 text-[11px] font-semibold uppercase tracking-wider text-bronze">
+                  Demonstrativo · A validar
+                </span>
+                <span class="text-xs text-ash">Valor sob consulta</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-cream mb-2">Corte Masculino</h3>
+              <p class="text-sm text-ash leading-relaxed mb-6">
+                Corte tradicional ou moderno com acabamento alinhado conforme preferência do cliente (descrição demonstrativa).
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-charcoal hover:bg-bronze hover:text-obsidian border border-white/15 text-cream font-display font-bold text-xs uppercase tracking-wider text-center transition-colors"
+            >
+              Consultar no WhatsApp
+            </a>
+          </article>
+
+          <!-- Card Demonstrativo 2 -->
+          <article class="p-6 rounded-2xl bg-obsidian border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-bronze/15 border border-bronze/30 text-[11px] font-semibold uppercase tracking-wider text-bronze">
+                  Demonstrativo · A validar
+                </span>
+                <span class="text-xs text-ash">Valor sob consulta</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-cream mb-2">Cuidados com a Barba</h3>
+              <p class="text-sm text-ash leading-relaxed mb-6">
+                Alinhamento, desenho e acabamento para manter a barba limpa e bem definida (descrição demonstrativa).
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-charcoal hover:bg-bronze hover:text-obsidian border border-white/15 text-cream font-display font-bold text-xs uppercase tracking-wider text-center transition-colors"
+            >
+              Consultar no WhatsApp
+            </a>
+          </article>
+
+          <!-- Card Demonstrativo 3 -->
+          <article class="p-6 rounded-2xl bg-obsidian border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-bronze/15 border border-bronze/30 text-[11px] font-semibold uppercase tracking-wider text-bronze">
+                  Demonstrativo · A validar
+                </span>
+                <span class="text-xs text-ash">Valor sob consulta</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-cream mb-2">Combo Cabelo &amp; Barba</h3>
+              <p class="text-sm text-ash leading-relaxed mb-6">
+                Atendimento combinado de corte e barba em uma única sessão (descrição demonstrativa sujeita à confirmação).
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-charcoal hover:bg-bronze hover:text-obsidian border border-white/15 text-cream font-display font-bold text-xs uppercase tracking-wider text-center transition-colors"
+            >
+              Consultar no WhatsApp
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         AVALIAÇÃO GOOGLE (Dados reais: 4.9 / 75 avaliações) + DEPOIMENTOS
+    ==================================================================== -->
+    <section id="avaliacoes" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 reveal">
+      <div class="max-w-6xl mx-auto">
+        <!-- Bloco Destaque Nota Google -->
+        <div class="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-charcoal to-obsidian border border-bronze/40 mb-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div>
+            <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze mb-2">
+              Avaliação no Google
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-cream mb-2">
+              Excelência reconhecida pelos clientes em Mauá
+            </h2>
+            <p class="text-sm sm:text-base text-ash max-w-xl">
+              Confira nossa ficha oficial no Google Maps para ler os comentários verificados dos clientes que já passaram pela Barbearia MPS.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 shrink-0">
+            <div class="px-6 py-4 rounded-2xl bg-obsidian border border-white/10 text-center">
+              <div class="font-display font-black text-4xl sm:text-5xl text-bronze leading-none">
+                4.9
+              </div>
+              <div class="text-bronze text-base tracking-widest my-1" aria-label="4.9 de 5 estrelas">
+                ★★★★★
+              </div>
+              <div class="text-xs font-medium text-cream/80">
+                75 avaliações no Google
+              </div>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/place/Barbearia+MPS/data=!4m7!3m6!1s0x94ce69ba81ee3a7f:0xedc5af5fb8d794e2!8m2!3d-23.6666195!4d-46.4559979!16s%2Fg%2F11gxmw5xr5!19sChIJfzrugbppzpQR4pTXuF-vxe0?authuser=0&hl=pt-BR&g_ep=EgoyMDI2MTIwNi4wIJJjKgBIAVAD&rclk=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3.5 rounded-xl bg-cream hover:bg-bronze text-obsidian font-display font-bold text-xs uppercase tracking-wider transition-colors"
+            >
+              Ver Avaliações no Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Espaço identificado para Depoimentos Reais (sem inventar nomes ou falas) -->
+        <div class="mb-6">
+          <h3 class="font-display font-bold text-xl text-cream">Espaço para Depoimentos Reais</h3>
+          <p class="text-sm text-ash">
+            Os blocos abaixo estão reservados para depoimentos autorizados pelos clientes da Barbearia MPS.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-6 rounded-2xl bg-charcoal/70 border border-dashed border-bronze/40">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-bronze mb-3">
+              Placeholder · Depoimento Real 01
+            </span>
+            <p class="text-sm text-ash italic leading-relaxed mb-4">
+              “[Espaço reservado para comentário real de cliente verificado após autorização da Barbearia MPS.]”
+            </p>
+            <p class="text-xs font-semibold text-cream/70">— Nome do cliente (a preencher)</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-charcoal/70 border border-dashed border-bronze/40">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-bronze mb-3">
+              Placeholder · Depoimento Real 02
+            </span>
+            <p class="text-sm text-ash italic leading-relaxed mb-4">
+              “[Espaço reservado para comentário real de cliente verificado após autorização da Barbearia MPS.]”
+            </p>
+            <p class="text-xs font-semibold text-cream/70">— Nome do cliente (a preencher)</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-charcoal/70 border border-dashed border-bronze/40">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-bronze mb-3">
+              Placeholder · Depoimento Real 03
+            </span>
+            <p class="text-sm text-ash italic leading-relaxed mb-4">
+              “[Espaço reservado para comentário real de cliente verificado após autorização da Barbearia MPS.]”
+            </p>
+            <p class="text-xs font-semibold text-cream/70">— Nome do cliente (a preencher)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CTA INTERMEDIÁRIO
+    ==================================================================== -->
+    <section class="py-12 px-4 sm:px-6 bg-espresso/40 border-b border-bronze/30 reveal">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-cream mb-1">
+            Pronto para agendar seu horário?
+          </h2>
+          <p class="text-sm sm:text-base text-cream/80">
+            Escolha o melhor horário online pelo Booksy ou envie uma mensagem no WhatsApp (11) 96970-4390.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+          <a
+            href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3.5 rounded-xl bg-bronze hover:bg-bronzeDark text-obsidian font-display font-extrabold text-xs uppercase tracking-wider text-center transition-colors"
+          >
+            Agendar Atendimento via WhatsApp
+          </a>
+          <a
+            href="http://barbeariamps.booksy.com/a"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3.5 rounded-xl bg-obsidian hover:bg-charcoal border border-white/20 text-cream font-display font-bold text-xs uppercase tracking-wider text-center transition-colors"
+          >
+            Abrir Booksy
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GALERIA DE IMAGENS DO SEGMENTO (Carregamento adiado loading="lazy")
+    ==================================================================== -->
+    <section id="galeria" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 reveal">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze mb-2">
+            Ambiente &amp; Estilo
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cream tracking-tight mb-2">
+            Galeria de Referência
+          </h2>
+          <p class="text-sm text-ash">
+            Imagens ilustrativas do segmento de barbearia moderna (substituíveis pelas fotos oficiais da Sala 20 - Vila Bocaina).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <figure class="group relative overflow-hidden rounded-2xl bg-charcoal border border-white/10 aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
+              alt="Barbeiro realizando corte masculino com precisão em barbearia moderna"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian/90 via-obsidian/50 to-transparent text-xs text-cream/90">
+              Corte masculino e acabamento (ilustrativa)
+            </figcaption>
+          </figure>
+
+          <figure class="group relative overflow-hidden rounded-2xl bg-charcoal border border-white/10 aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80"
+              alt="Ferramentas profissionais de barbearia sobre bancada"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian/90 via-obsidian/50 to-transparent text-xs text-cream/90">
+              Equipamentos e precisão técnica (ilustrativa)
+            </figcaption>
+          </figure>
+
+          <figure class="group relative overflow-hidden rounded-2xl bg-charcoal border border-white/10 aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80"
+              alt="Atendimento e alinhamento de barba em ambiente de barbearia"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian/90 via-obsidian/50 to-transparent text-xs text-cream/90">
+              Cuidado e alinhamento de barba (ilustrativa)
+            </figcaption>
+          </figure>
+
+          <figure class="group relative overflow-hidden rounded-2xl bg-charcoal border border-white/10 aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80"
+              alt="Interior acolhedor de barbearia contemporânea com iluminação quente"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian/90 via-obsidian/50 to-transparent text-xs text-cream/90">
+              Ambiente de atendimento masculino (ilustrativa)
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LOCALIZAÇÃO, ENDEREÇO, HORÁRIOS (A CONFIRMAR) E GOOGLE MAPS
+    ==================================================================== -->
+    <section id="localizacao" class="py-16 sm:py-24 px-4 sm:px-6 bg-charcoal/50 border-b border-white/10 reveal">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze mb-2">
+            Onde Estamos
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cream tracking-tight">
+            Localização &amp; Atendimento em Mauá
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Informações de Endereço, Horários e Contato -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-6 p-6 sm:p-8 rounded-3xl bg-obsidian border border-white/10">
+            <div class="space-y-6">
+              <!-- Endereço confirmado -->
+              <div>
+                <h3 class="text-xs font-display font-bold uppercase tracking-wider text-bronze mb-1.5">
+                  Endereço Confirmado
+                </h3>
+                <p class="text-base font-medium text-cream leading-relaxed">
+                  Shopping Barão - Av. Barão de Mauá, 674 - Sala 20<br />
+                  Vila Bocaina, Mauá - SP, CEP 09310-000
+                </p>
+              </div>
+
+              <!-- Horários (sem inferir grade semanal completa) -->
+              <div class="pt-5 border-t border-white/10">
+                <h3 class="text-xs font-display font-bold uppercase tracking-wider text-bronze mb-1.5">
+                  Horário de Funcionamento
+                </h3>
+                <p class="text-sm text-cream/90 mb-1">
+                  <strong>Grade semanal:</strong> A confirmar com o estabelecimento.
+                </p>
+                <p class="text-xs text-ash leading-relaxed">
+                  Status exibido no momento da consulta no Google Maps: <em>Fechado</em> (o status momentâneo não representa a grade semanal completa — consulte disponibilidade pelo WhatsApp ou Booksy).
+                </p>
+              </div>
+
+              <!-- Telefone e Canais -->
+              <div class="pt-5 border-t border-white/10">
+                <h3 class="text-xs font-display font-bold uppercase tracking-wider text-bronze mb-2">
+                  Contato &amp; Agendamento
+                </h3>
+                <ul class="space-y-2 text-sm text-cream/90">
+                  <li>
+                    <strong>Telefone / WhatsApp:</strong>
+                    <a
+                      href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-bronze hover:underline font-medium"
+                    >
+                      (11) 96970-4390
+                    </a>
+                  </li>
+                  <li>
+                    <strong>Agendamento Online:</strong>
+                    <a
+                      href="http://barbeariamps.booksy.com/a"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-bronze hover:underline font-medium"
+                    >
+                      barbeariamps.booksy.com/a
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Botões Como Chegar e Abrir no Google Maps -->
+            <div class="pt-4 flex flex-col sm:flex-row gap-3">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=-23.6666195,-46.4559979"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 py-3.5 px-4 rounded-xl bg-bronze hover:bg-bronzeDark text-obsidian font-display font-bold text-xs uppercase tracking-wider text-center transition-colors"
+              >
+                Como Chegar
+              </a>
+              <a
+                href="https://www.google.com/maps/place/Barbearia+MPS/data=!4m7!3m6!1s0x94ce69ba81ee3a7f:0xedc5af5fb8d794e2!8m2!3d-23.6666195!4d-46.4559979!16s%2Fg%2F11gxmw5xr5!19sChIJfzrugbppzpQR4pTXuF-vxe0?authuser=0&hl=pt-BR&g_ep=EgoyMDI2MTIwNi4wIJJjKgBIAVAD&rclk=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 py-3.5 px-4 rounded-xl bg-charcoal hover:bg-graphite border border-white/15 text-cream font-display font-bold text-xs uppercase tracking-wider text-center transition-colors"
+              >
+                Abrir no Google Maps
+              </a>
+            </div>
+          </div>
+
+          <!-- Mapa / Iframe Google Maps nas coordenadas confirmadas (-23.6666195, -46.4559979) -->
+          <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-obsidian border border-white/10 min-h-[340px] sm:min-h-[420px] flex flex-col">
+            <iframe
+              title="Mapa da Barbearia MPS - Shopping Barão, Av. Barão de Mauá, 674 - Sala 20, Vila Bocaina, Mauá - SP"
+              src="https://maps.google.com/maps?q=-23.6666195,-46.4559979&hl=pt-BR&z=16&output=embed"
+              class="w-full h-full min-h-[340px] flex-1 border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ ÚTIL AO SEGMENTO (identificando respostas que dependem de confirmação)
+    ==================================================================== -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 reveal">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.2em] text-bronze mb-2">
+            Dúvidas Frequentes
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cream tracking-tight">
+            Perguntas Frequentes
+          </h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <details class="group p-5 sm:p-6 rounded-2xl bg-charcoal border border-white/10" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-base text-cream list-none">
+              <span>Onde fica localizada a Barbearia MPS?</span>
+              <span class="text-bronze text-xl group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-ash leading-relaxed">
+              Estamos localizados no <strong>Shopping Barão - Av. Barão de Mauá, 674 - Sala 20, Vila Bocaina, Mauá - SP (CEP 09310-000)</strong>. Você pode traçar a rota diretamente pelo botão “Como Chegar” acima.
+            </p>
+          </details>
+
+          <details class="group p-5 sm:p-6 rounded-2xl bg-charcoal border border-white/10">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-base text-cream list-none">
+              <span>Como faço para agendar um atendimento?</span>
+              <span class="text-bronze text-xl group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-ash leading-relaxed">
+              Você pode agendar online pela nossa página oficial no <strong>Booksy</strong> (<a href="http://barbeariamps.booksy.com/a" target="_blank" rel="noopener noreferrer" class="text-bronze underline">barbeariamps.booksy.com/a</a>) ou entrar em contato diretamente pelo <strong>WhatsApp (11) 96970-4390</strong>.
+            </p>
+          </details>
+
+          <details class="group p-5 sm:p-6 rounded-2xl bg-charcoal border border-white/10">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-base text-cream list-none">
+              <span>Quais são os horários de funcionamento da semana?</span>
+              <span class="text-bronze text-xl group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-ash leading-relaxed">
+              <span class="inline-block px-2 py-0.5 rounded bg-bronze/15 text-bronze text-xs font-semibold mr-1">A confirmar</span>
+              A grade completa de horários semanais está aguardando confirmação oficial do responsável. Recomendamos consultar os horários disponíveis no Booksy ou confirmar pelo WhatsApp <strong>(11) 96970-4390</strong> antes do deslocamento.
+            </p>
+          </details>
+
+          <details class="group p-5 sm:p-6 rounded-2xl bg-charcoal border border-white/10">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-base text-cream list-none">
+              <span>Quais serviços e valores estão disponíveis?</span>
+              <span class="text-bronze text-xl group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-ash leading-relaxed">
+              <span class="inline-block px-2 py-0.5 rounded bg-bronze/15 text-bronze text-xs font-semibold mr-1">A confirmar</span>
+              A tabela completa de serviços e valores atualizados pode ser consultada diretamente na plataforma de agendamento <strong>Booksy</strong> ou solicitada pelo nosso WhatsApp.
+            </p>
+          </details>
+
+          <details class="group p-5 sm:p-6 rounded-2xl bg-charcoal border border-white/10">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-base text-cream list-none">
+              <span>Vocês atendem sem hora marcada (encaixe)?</span>
+              <span class="text-bronze text-xl group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-ash leading-relaxed">
+              <span class="inline-block px-2 py-0.5 rounded bg-bronze/15 text-bronze text-xs font-semibold mr-1">A confirmar</span>
+              A disponibilidade para atendimento por ordem de chegada depende da agenda do dia. Envie uma mensagem pelo WhatsApp <strong>(11) 96970-4390</strong> para verificar encaixes no momento.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CTA FINAL
+    ==================================================================== -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-obsidian to-charcoal reveal">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.22em] text-bronze mb-3">
+          Barbearia MPS · Mauá - SP
+        </span>
+        <h2 class="font-display font-black text-3xl sm:text-5xl text-cream tracking-tight mb-4">
+          Garanta seu horário na Vila Bocaina
+        </h2>
+        <p class="text-base text-ash max-w-xl mx-auto mb-8">
+          Shopping Barão - Av. Barão de Mauá, 674 - Sala 20. Atendimento com nota 4.9 no Google (75 avaliações).
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#1F6E43] hover:bg-[#195936] text-white font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors"
+          >
+            Agendar Atendimento via WhatsApp
+          </a>
+          <a
+            href="http://barbeariamps.booksy.com/a"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-bronze hover:bg-bronzeDark text-obsidian font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors"
+          >
+            Agendar Online no Booksy
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER
+  ==================================================================== -->
+  <footer class="bg-obsidian border-t border-white/10 pt-12 pb-24 sm:pb-12 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-display font-extrabold text-xl text-cream block mb-2">Barbearia MPS</span>
+          <p class="text-sm text-ash leading-relaxed">
+            Barbearia localizada na Sala 20 - Vila Bocaina, Mauá - SP. Nota 4.9 no Google (75 avaliações).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-xs uppercase tracking-wider text-bronze mb-3">Endereço</h3>
+          <p class="text-sm text-ash leading-relaxed">
+            Shopping Barão - Av. Barão de Mauá, 674 - Sala 20<br />
+            Vila Bocaina, Mauá - SP, 09310-000
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-xs uppercase tracking-wider text-bronze mb-3">Contato &amp; Links</h3>
+          <ul class="space-y-2 text-sm text-ash">
+            <li>
+              <a
+                href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-bronze transition-colors"
+              >
+                WhatsApp: (11) 96970-4390
+              </a>
+            </li>
+            <li>
+              <a
+                href="http://barbeariamps.booksy.com/a"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-bronze transition-colors"
+              >
+                Agendamento Booksy
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.google.com/maps/place/Barbearia+MPS/data=!4m7!3m6!1s0x94ce69ba81ee3a7f:0xedc5af5fb8d794e2!8m2!3d-23.6666195!4d-46.4559979!16s%2Fg%2F11gxmw5xr5!19sChIJfzrugbppzpQR4pTXuF-vxe0?authuser=0&hl=pt-BR&g_ep=EgoyMDI2MTIwNi4wIJJjKgBIAVAD&rclk=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-bronze transition-colors"
+              >
+                Perfil no Google Maps
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ash">
+        <p>© 2026 Barbearia MPS. Todos os direitos reservados.</p>
+        <p>Vila Bocaina • Mauá - SP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       BOTÃO FLUTUANTE WHATSAPP (Número confirmado: 5511969704390)
+  ==================================================================== -->
+  <a
+    href="https://wa.me/5511969704390?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar com a Barbearia MPS no WhatsApp"
+    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#1F6E43] hover:bg-[#195936] text-white font-display font-bold text-xs uppercase tracking-wider shadow-2xl shadow-black/70 border border-white/15 transition-transform hover:scale-105"
+  >
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <script>
+    // Controle do menu mobile acessível
+    (function () {
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileNavDrawer');
+      const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Reveal discreto na rolagem (respeitando prefers-reduced-motion)
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll('.reveal');
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>
